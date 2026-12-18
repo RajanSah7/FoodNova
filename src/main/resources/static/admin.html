@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>FoodNova — Admin</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/foodnova.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="icon" aria-hidden="true">📊</span><span data-i18n="admin">Admin</span></span>
+    <div class="seg" id="canteens" role="group"></div>
+    <button class="btn btn-sm" type="button" data-lang-toggle><span class="icon" aria-hidden="true">🌐</span><span data-i18n="langBtn">தமிழ்</span></button>
+    <button class="btn btn-sm" type="button" id="btn-logout"><span class="icon" aria-hidden="true">🚪</span><span data-i18n="logout">Log out</span></button>
+  </header>
+  <main class="wrap-wide stack" id="main">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <section id="panel" class="stack"></section>
+  </main>
+  <script src="/js/fn.js"></script>
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

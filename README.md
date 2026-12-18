@@ -53,7 +53,7 @@ mvn -DskipTests package
 java -jar target/foodnova.jar \
   --spring.datasource.url="jdbc:mysql://127.0.0.1:3307/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
 ```
-Phases 1, 3 and 5 were gated this way on MySQL 8.0.40.
+Phases 1, 3 and 5 were first gated this way on MySQL 8.0.40; `docker compose up --build` was then verified end to end (MySQL healthy → Flyway → seed → app UP).
 
 ### Phase 1 — Foundation ✅
 - Maven project: Java 17, Spring Boot 3.3, Spring Data JPA, Flyway, MySQL 8.
@@ -189,6 +189,28 @@ How order placement works:
   - kitchen taps Done and On shelf, and the student's page turns READY **live in 152 ms** with no reload
   - the counter verifies the QR offline and rejects a forged one
   - a replayed hand-over is blocked
+
+### Phase 6 — Admin ✅
+`/admin.html` (login `admin`). The tabs use plain words, the charts are Chart.js served locally, and an A/B switch picks the canteen.
+
+| Tab | What it shows |
+|---|---|
+| ⏳ **Running out** | Per item: stock left, sell rate over the last 30 min, **projected sell-out time**. 🚨 *Running out soon* fires while stock remains: sell-out ≤ 30 min away, or before close within an hour. ⚠️ *Will run out before close* otherwise. Refreshes every 15 s. |
+| 🔮 **Tomorrow** | Demand forecast = 0.5 × 7-day moving average + 0.5 × same-weekday average (4 weeks), from `demand_fact`. **Cancelled orders are not in that dataset**; the count left out is shown. Includes a suggested make quantity. |
+| 💰 **Sales** | Revenue per day (14 days), by channel, by item. |
+| 📈 **How busy** | Peak load: usual weekday orders per slot against slot capacity and the walk-in reserve, plus today's bookings split online / walk-in. |
+| ⚖️ **Fair to all** | **Students / visitors / walk-ins**: orders, cancelled %, not-collected %, late %, ready time after slot start, average bill. |
+| ⏱️ **On time?** | % ready on time, counts of `DELAYED`, `LATE_READY`, `ADMIN_OVERRIDE`, `REPLAY_BLOCKED`, `TOKEN_FALLBACK`, `CANCELLED`, and the latest events. |
+| 🍽️ **Menu & prices** | Edit price, stock left, on sale. Prep time and batch size stay in the seed file. |
+
+**⚡ Demo rush** (`POST /api/admin/demo/rush`) fires N real orders, mixing students, visitors and walk-ins, through the real scheduler, so the alerts and charts move live.
+
+`DepletionTest` pins required output #3: 20 portions left, 24 sold in 30 min → **ALERT at 25 min left**, with stock still on the shelf.
+
+Verified on `docker compose up` after a 2 × 60-order rush:
+- Masala Dosa went to 🚨 with 39/60 left and a projected sell-out ~55 min away.
+- The forecast left out 224 cancelled orders.
+- Fairness: students 4.2% cancelled / 2.5% no-show, visitors 8.3% / 9.2%, walk-ins 1.4% / 0%. All three are ready about 9.6–9.8 min after slot start: one queue.
 
 ## Deliberately not built
 

@@ -143,6 +143,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   box-shadow: var(--shadow);
 }
 .card-tint { background: var(--c-surface); }
+.card .row-between { flex-wrap: wrap; }
+.card .badge { white-space: normal; }
 .card-hero { text-align: center; padding: var(--s-5) var(--s-4); }
 
 /* .badge — small labelled facts: veg, paid, sold out */
@@ -190,7 +192,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .seg { display: inline-flex; border: var(--border); border-radius: var(--r-md); overflow: hidden; }
 .seg button {
   min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-3);
-  border: 0; background: #fff; font-weight: 700; cursor: pointer;
+  border: 0; background: #fff; color: var(--c-ink); font-weight: 700; cursor: pointer;
 }
 .seg button[aria-pressed="true"] { background: var(--c-ink); color: #fff; }
 
