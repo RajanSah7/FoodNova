@@ -9,7 +9,7 @@
     slots: [], slotId: null, pay: 'ONLINE_TEST', busy: false, slotTimer: null
   };
 
-  const views = ['v-canteen', 'v-menu', 'v-login', 'v-orders'];
+  const views = ['v-canteen', 'v-menu', 'v-login', 'v-signup', 'v-orders'];
   let lastMain = 'v-canteen';
   function show(id) {
     views.forEach(v => { $('#' + v).hidden = v !== id; });
@@ -242,6 +242,23 @@
     } catch (e) { FN.toast(e.message, true); }
   }
 
+  async function signup(ev) {
+    ev.preventDefault();
+    try {
+      const r = await FN.post('/api/auth/signup', {
+        name: $('#su-name').value, registerNo: $('#su-reg').value, phone: $('#su-phone').value, password: $('#su-pass').value
+      });
+      FN.auth.save(r);
+      renderHeader();
+      FN.toast('🎉 ' + t('welcome') + ', ' + r.name);
+      show(lastMain);
+      if (state.canteen) renderSheet();
+    } catch (e) {
+      FN.toast(e.message, true);
+      if (e.code === 'REGISTER_TAKEN') { $('#l-user').value = $('#su-reg').value; show('v-login'); }
+    }
+  }
+
   async function showOrders() {
     show('v-orders');
     const list = $('#orders-list');
@@ -278,6 +295,9 @@
       show('v-login');
     });
     $('#login-form').addEventListener('submit', login);
+    $('#signup-form').addEventListener('submit', signup);
+    $('#btn-to-signup').addEventListener('click', () => show('v-signup'));
+    $('#btn-to-login').addEventListener('click', () => show('v-login'));
     FN.$$('[data-back]').forEach(b => b.addEventListener('click', () => show(lastMain)));
     document.addEventListener('fn:lang', () => {
       renderHeader();

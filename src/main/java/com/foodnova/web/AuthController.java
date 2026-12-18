@@ -47,6 +47,11 @@ public class AuthController {
 
     public record LoginRequest(@NotBlank String username, @NotBlank String password) {}
 
+    public record SignupRequest(@NotBlank @Size(max = 60) String name,
+                                @NotBlank @Pattern(regexp = "^[A-Za-z0-9]{4,20}$", message = "must be 4-20 letters or digits") String registerNo,
+                                @NotBlank @Pattern(regexp = "^[0-9+ ]{6,15}$", message = "must be a phone number") String phone,
+                                @NotBlank @Size(min = 6, max = 72, message = "must be at least 6 characters") String password) {}
+
     public record GuestRequest(@NotBlank @Size(max = 60) String name,
                                @NotBlank @Pattern(regexp = "^[0-9+ ]{6,15}$", message = "must be a phone number") String phone,
                                String guestId) {}
@@ -55,7 +60,9 @@ public class AuthController {
     public Map<String, Object> login(@Valid @RequestBody LoginRequest req, HttpServletRequest http) {
         if (!limiter.allow("login:" + DeviceKey.of(http), 20, Duration.ofMinutes(5)))
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "RATE_LIMITED", "Too many attempts. Wait a few minutes.");
-        User u = users.findByUsername(req.username().trim().toLowerCase())
+        String id = req.username().trim();
+        User u = users.findByUsername(id.toLowerCase())
+                .or(() -> users.findByRegisterNo(id.toUpperCase()))   // students may log in with their register number
                 .filter(x -> encoder.matches(req.password(), x.getPasswordHash()))
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "BAD_LOGIN", "Wrong username or password"));
         Long canteenId = u.getCanteen() == null ? null : u.getCanteen().getId();
@@ -66,6 +73,37 @@ public class AuthController {
         out.put("name", u.getDisplayName());
         out.put("registerNo", u.getRegisterNo());
         out.put("canteenId", canteenId);
+        return out;
+    }
+
+    /**
+     * Student sign-up (optional; visitors never need it). The register number is
+     * the username. Returns the same token as login, so the student is signed in.
+     */
+    @PostMapping("/auth/signup")
+    @Transactional
+    public Map<String, Object> signup(@Valid @RequestBody SignupRequest req, HttpServletRequest http) {
+        if (!limiter.allow("signup:" + DeviceKey.of(http), 5, Duration.ofHours(1)))
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "RATE_LIMITED", "Too many sign-ups from this device");
+        String reg = req.registerNo().trim().toUpperCase();
+        String username = reg.toLowerCase();
+        if (users.findByUsername(username).isPresent() || users.existsByRegisterNo(reg))
+            throw ApiException.conflict("REGISTER_TAKEN", "An account with this register number already exists");
+        User u = new User();
+        u.setUsername(username);
+        u.setPasswordHash(encoder.encode(req.password()));
+        u.setRole(com.foodnova.domain.Role.STUDENT);
+        u.setDisplayName(req.name().trim());
+        u.setRegisterNo(reg);
+        u.setPhone(req.phone().replaceAll("[^0-9+]", ""));
+        u = users.save(u);
+        AuthUser au = new AuthUser(u.getId(), null, "STUDENT", null, u.getDisplayName());
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("token", jwt.issue(au));
+        out.put("role", "STUDENT");
+        out.put("name", u.getDisplayName());
+        out.put("registerNo", reg);
+        out.put("canteenId", null);
         return out;
     }
 

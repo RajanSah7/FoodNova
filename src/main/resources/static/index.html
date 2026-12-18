@@ -85,7 +85,7 @@
     <h1><span class="icon" aria-hidden="true">👤</span> <span data-i18n="login">Student login</span></h1>
     <form id="login-form" class="card stack">
       <div class="field">
-        <label class="label" for="l-user" data-i18n="username">Username</label>
+        <label class="label" for="l-user" data-i18n="usernameOrReg">Register number or username</label>
         <input class="input" id="l-user" autocomplete="username" autocapitalize="none" required>
       </div>
       <div class="field">
@@ -96,7 +96,35 @@
         <span class="icon" aria-hidden="true">➡️</span><span data-i18n="signIn">Log in</span>
       </button>
     </form>
+    <button class="btn btn-block" type="button" id="btn-to-signup"><span class="icon" aria-hidden="true">📝</span><span data-i18n="newAccount">New student? Create account</span></button>
     <button class="btn" type="button" data-back><span class="icon" aria-hidden="true">⬅️</span><span data-i18n="back">Back</span></button>
+  </main>
+
+  <!-- Student sign-up (optional) -->
+  <main id="v-signup" class="wrap stack" hidden>
+    <h1><span class="icon" aria-hidden="true">📝</span> <span data-i18n="signup">Create student account</span></h1>
+    <form id="signup-form" class="card stack">
+      <div class="field">
+        <label class="label" for="su-name"><span aria-hidden="true">🙂 </span><span data-i18n="yourName">Your name</span></label>
+        <input class="input" id="su-name" autocomplete="name" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label class="label" for="su-reg"><span aria-hidden="true">🎓 </span><span data-i18n="registerNo">Register number</span></label>
+        <input class="input" id="su-reg" autocapitalize="characters" autocomplete="username" maxlength="20" pattern="[A-Za-z0-9]{4,20}" required>
+      </div>
+      <div class="field">
+        <label class="label" for="su-phone"><span aria-hidden="true">📞 </span><span data-i18n="phone">Phone number</span></label>
+        <input class="input" id="su-phone" inputmode="tel" autocomplete="tel" maxlength="15" required>
+      </div>
+      <div class="field">
+        <label class="label" for="su-pass"><span aria-hidden="true">🔒 </span><span data-i18n="newPassword">Password (6+ letters)</span></label>
+        <input class="input" id="su-pass" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">
+        <span class="icon" aria-hidden="true">✅</span><span data-i18n="createAccount">Create account</span>
+      </button>
+    </form>
+    <button class="btn" type="button" id="btn-to-login"><span class="icon" aria-hidden="true">👤</span><span data-i18n="haveAccount">Have an account? Log in</span></button>
   </main>
 
   <!-- My orders -->

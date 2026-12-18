@@ -36,6 +36,13 @@ To wipe everything and reseed: `docker compose down -v && docker compose up --bu
 | Admin   | `admin`    | `admin123`   |                           |
 | Guest   | —          | —            | No account: name + phone  |
 
+New students can also **sign up** from the app: 👤 Login → 📝 *New student? Create account*.
+- They enter name, register number, phone and a password.
+- The register number becomes their login, and they're signed in straight away.
+- Students can log in with their register number (e.g. `21CS047`) or their username.
+
+Visitors never see this. Their path stays no-account.
+
 ## Assumed figures live in one file
 
 Prep times, batch sizes, station units, slot length and capacity, walk-in share,
@@ -114,6 +121,7 @@ Tests (`mvn test`):
 | Method | Path | Who | What |
 |---|---|---|---|
 | POST | `/api/auth/login` | anyone | `{username,password}` → JWT (student/counter/kitchen/admin) |
+| POST | `/api/auth/signup` | anyone | `{name, registerNo, phone, password}` → student account + JWT. One account per register number (`REGISTER_TAKEN`), 5 sign-ups/hour per device |
 | POST | `/api/guest/session` | anyone | `{name,phone[,guestId]}` → guest id + JWT. No signup, no OTP |
 | GET | `/api/canteens` | public | canteens + how busy right now |
 | GET | `/api/canteens/{id}/menu` | public | items, station, stock left, sold out / running low |

@@ -38,7 +38,7 @@ public class SecurityConfig {
                 }))
             .authorizeHttpRequests(a -> a
                 // Static PWA, public reads, guest entry, live updates
-                .requestMatchers("/api/auth/login", "/api/guest/session").permitAll()
+                .requestMatchers("/api/auth/login", "/api/auth/signup", "/api/guest/session").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/canteens/**", "/api/track/**", "/api/keys/**").permitAll()
                 .requestMatchers("/ws/**", "/actuator/health").permitAll()
                 .requestMatchers("/api/orders/**").hasAnyRole("STUDENT", "GUEST")

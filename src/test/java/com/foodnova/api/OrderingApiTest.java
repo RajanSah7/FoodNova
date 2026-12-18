@@ -128,6 +128,23 @@ class OrderingApiTest {
         // A student can't cancel someone else's order
         call(post("/api/orders/" + go.get("id").asLong() + "/cancel").header("Authorization", "Bearer " + st), 403);
 
+        // Student sign-up: register number becomes the login; signed in straight away
+        JsonNode su = call(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"Kavya R\",\"registerNo\":\"23me077\",\"phone\":\"9000011111\",\"password\":\"secret12\"}"), 200);
+        assertEquals("STUDENT", su.get("role").asText());
+        assertEquals("23ME077", su.get("registerNo").asText());
+        JsonNode suOrder = call(post("/api/orders").header("Authorization", "Bearer " + su.get("token").asText())
+                .contentType(MediaType.APPLICATION_JSON).content(cart), 200);
+        assertTrue(suOrder.get("token").asText().matches("A-\\d{3}"));
+        assertEquals("REGISTER_TAKEN", call(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"Someone\",\"registerNo\":\"23ME077\",\"phone\":\"9000022222\",\"password\":\"other123\"}"), 409).get("error").asText());
+        call(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"X\",\"registerNo\":\"23ME078\",\"phone\":\"9000033333\",\"password\":\"123\"}"), 400);
+        call(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\":\"23ME077\",\"password\":\"secret12\"}"), 200);
+        call(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\":\"21cs047\",\"password\":\"student123\"}"), 200);
+
         // Anonymous can't order
         call(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(cart), 401);
 
