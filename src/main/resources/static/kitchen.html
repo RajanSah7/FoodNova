@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>FoodNova — Kitchen</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/foodnova.css">
+</head>
+<body class="kitchen">
+  <header class="topbar">
+    <span class="brand"><span class="icon" aria-hidden="true">👩‍🍳</span><span data-i18n="kitchen">Kitchen</span>
+      <span id="canteen" class="small"></span></span>
+    <strong class="big-time" id="clock" style="font-size:1.5rem"></strong>
+    <span class="badge" id="live" style="color:#fff;border-color:#fff"></span>
+    <button class="btn btn-sm" type="button" data-lang-toggle><span class="icon" aria-hidden="true">🌐</span><span data-i18n="langBtn">தமிழ்</span></button>
+    <button class="btn btn-sm" type="button" id="btn-logout"><span class="icon" aria-hidden="true">🚪</span><span data-i18n="logout">Log out</span></button>
+  </header>
+  <main class="wrap-wide stack" id="main">
+    <section class="stations" id="stations" aria-label="Stations"></section>
+    <h2 style="color:#fff;margin-top:24px"><span class="icon" aria-hidden="true">🧾</span> <span data-i18n="ordersT">Orders</span></h2>
+    <section class="grid" id="orders" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></section>
+  </main>
+  <script src="/js/fn.js"></script>
+  <script src="/js/kitchen.js"></script>
+</body>
+</html>

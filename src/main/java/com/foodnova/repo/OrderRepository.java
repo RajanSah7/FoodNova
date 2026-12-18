@@ -15,6 +15,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     Optional<Order> findByCanteenIdAndOrderDateAndTokenNo(Long canteenId, LocalDate date, String tokenNo);
 
+    Optional<Order> findByCanteenIdAndOrderDateAndSeqNo(Long canteenId, LocalDate date, int seqNo);
+
     List<Order> findTop20ByUserIdOrderByPlacedAtDesc(Long userId);
 
     List<Order> findTop20ByGuestSessionIdOrderByPlacedAtDesc(String guestSessionId);

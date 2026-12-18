@@ -2,7 +2,7 @@ spring:
   application:
     name: foodnova
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&connectionTimeZone=Asia/Kolkata&forceConnectionTimeZoneToSession=true}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}
     username: ${DB_USER:foodnova}
     password: ${DB_PASSWORD:foodnova}
     hikari:
@@ -13,7 +13,6 @@ spring:
       ddl-auto: validate
     properties:
       hibernate:
-        jdbc.time_zone: Asia/Kolkata
         jdbc.batch_size: 50
   flyway:
     enabled: true

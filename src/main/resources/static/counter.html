@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>FoodNova — Counter</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/foodnova.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="icon" aria-hidden="true">🧑‍💼</span><span data-i18n="counter">Counter</span></span>
+    <span class="badge" id="net" style="color:#fff;border-color:#fff"></span>
+    <button class="btn btn-sm" type="button" data-lang-toggle><span class="icon" aria-hidden="true">🌐</span><span data-i18n="langBtn">தமிழ்</span></button>
+    <button class="btn btn-sm" type="button" id="btn-logout"><span class="icon" aria-hidden="true">🚪</span><span data-i18n="logout">Log out</span></button>
+  </header>
+
+  <main class="wrap stack" id="main">
+    <nav class="tabs" role="tablist">
+      <button class="btn" role="tab" data-tab="scan" aria-selected="true"><span class="icon" aria-hidden="true">📷</span><span data-i18n="scan">Scan QR</span></button>
+      <button class="btn" role="tab" data-tab="token"><span class="icon" aria-hidden="true">🔢</span><span data-i18n="typeToken">Token number</span></button>
+      <button class="btn" role="tab" data-tab="walkin"><span class="icon" aria-hidden="true">💵</span><span data-i18n="walkinEntry">Walk-in</span></button>
+      <button class="btn" role="tab" data-tab="shelf"><span class="icon" aria-hidden="true">🧺</span><span data-i18n="shelfT">Shelf</span></button>
+    </nav>
+
+    <section data-panel="scan" class="stack">
+      <div id="reader" class="scan-box"></div>
+      <button class="btn btn-primary btn-block" type="button" id="btn-camera"><span class="icon" aria-hidden="true">📷</span><span data-i18n="startCamera">Start camera</span></button>
+    </section>
+
+    <section data-panel="token" class="stack" hidden>
+      <div class="card center"><span class="token" id="typed">—</span></div>
+      <div class="grid" id="keypad" style="grid-template-columns:repeat(3,1fr)"></div>
+    </section>
+
+    <section data-panel="walkin" class="stack" hidden>
+      <div class="grid" id="w-menu"></div>
+      <div class="row"><span class="icon" aria-hidden="true">🕒</span><strong data-i18n="pickupTime">Pickup time</strong></div>
+      <div class="chips" id="w-slots"></div>
+      <div class="field">
+        <label class="label" for="w-name"><span aria-hidden="true">🙂 </span><span data-i18n="nameOptional">Name (optional)</span></label>
+        <input class="input" id="w-name" maxlength="60" autocomplete="off">
+      </div>
+      <button class="btn btn-ok btn-lg btn-block" type="button" id="w-place"><span class="icon" aria-hidden="true">💵</span><span data-i18n="cashPlace">Cash received · Place order</span> <span id="w-total"></span></button>
+    </section>
+
+    <section data-panel="shelf" class="stack" hidden>
+      <div id="shelf-list" class="stack"></div>
+    </section>
+
+    <section id="result" aria-live="assertive"></section>
+  </main>
+  <script src="/js/fn.js"></script>
+  <script src="/vendor/html5-qrcode.min.js" defer></script>
+  <script src="/js/counter.js"></script>
+</body>
+</html>

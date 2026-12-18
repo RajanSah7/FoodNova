@@ -24,7 +24,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DB_URL: jdbc:mysql://db:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&connectionTimeZone=Asia/Kolkata&forceConnectionTimeZoneToSession=true
+      DB_URL: jdbc:mysql://db:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
       DB_USER: foodnova
       DB_PASSWORD: foodnova
       TZ: Asia/Kolkata

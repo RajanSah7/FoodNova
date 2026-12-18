@@ -45,6 +45,16 @@ reseed. No code change is needed.
 
 ## Phases
 
+### Running without Docker (native MySQL)
+If Docker images are slow to pull, the same app runs against a native MySQL 8 on port 3307:
+```bash
+source ~/tools/env.sh                    # JDK 17 + Maven
+mvn -DskipTests package
+java -jar target/foodnova.jar \
+  --spring.datasource.url="jdbc:mysql://127.0.0.1:3307/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+```
+Phases 1, 3 and 5 were gated this way on MySQL 8.0.40.
+
 ### Phase 1 — Foundation ✅
 - Maven project: Java 17, Spring Boot 3.3, Spring Data JPA, Flyway, MySQL 8.
 - `docker compose up` starts MySQL 8 and the app. The app waits for the database's health check.
@@ -100,7 +110,7 @@ Tests (`mvn test`):
 - `ReadyTimePolicyTest`: earlier / absorbed by buffer / delayed.
 - `DomainRulesTest`: token formats; online orders can't use the walk-in reserve.
 
-### Phase 3 — Ordering API ✅ (verified on H2 by test; MySQL boot below)
+### Phase 3 — Ordering API ✅
 | Method | Path | Who | What |
 |---|---|---|---|
 | POST | `/api/auth/login` | anyone | `{username,password}` → JWT (student/counter/kitchen/admin) |
@@ -138,6 +148,47 @@ How order placement works:
 - the 7-item guest cart is refused
 - cancelling removes the order's `demand_fact` rows
 - cross-user cancel is forbidden
+
+### Phase 4 — Student & guest PWA ✅
+- **One stylesheet**, [`css/foodnova.css`](src/main/resources/static/css/foodnova.css), written first and shared by every screen:
+  - tokens for colour, spacing, type and radii; `--tap: 48px` declared once
+  - the components `.btn .btn-primary .card .badge .input .status-pill`, plus the kitchen, counter and admin pieces
+  - no web fonts or framework; one breakpoint at 768px
+- **Order in three taps:** item → pickup time → Confirm.
+  - Each time chip shows *that cart's* ready time and how busy the slot is.
+  - The earliest time with room is preselected.
+- **Guests** type only name + phone, inside the same sheet. There is no signup wall, and the cart is capped at 6 items.
+- **Tracking page** (`/track.html?code=…`, bookmarkable) shows everything without asking:
+  - token, ready time with countdown, canteen, location and shelf
+  - paid or not, per-item state, signed QR
+  - updates live over STOMP, with polling as a fallback; tells the customer once when ready or late
+  - **no queue position**
+- **Tamil / English** toggle on every screen, covering every label, persisted in `localStorage`.
+- **PWA:** manifest, icons, and a service worker that keeps the shell available offline.
+- **Browser gate** ([`tools/browser-check.mjs`](tools/browser-check.mjs)) drives headless Chrome at 360px:
+  a guest with no account ordered end to end in **1.4–1.7 s**.
+
+### Phase 5 — Kitchen & counter ✅
+- **Kitchen** (`/kitchen.html`, login `kitchen`): a dark screen with zero typing.
+  - **Stations side by side**, each batch shows item, fill (e.g. 4/6), planned start → finish, and the tokens riding in it.
+  - A batch turns 🔥 Cooking automatically at its planned start. The cook's one action is **✅ Done** on the batch, covering every order in it.
+  - If a unit is idle, its next batch can be finished early, so the cook can get ahead.
+  - **One card per order** advances by itself: waiting → cooking → *Pack now*. Its single confirm, **✅ On shelf B**, makes the order READY and pushes to the customer.
+- **Live re-estimation** (`KitchenService.reproject`, after every action and every 30 s):
+  - Overrunning batches push later batches on the same unit back.
+  - The displayed time only moves earlier.
+  - Once the buffer is used up the order is `DELAYED`: the customer is told once, and a `DELAYED` event is logged.
+- **Counter** (`/counter.html`, login `counter`), with four tabs:
+  - 📷 **Scan:** html5-qrcode, served locally. The QR is verified **offline in the browser** with WebCrypto Ed25519 and the cached public key. A local collected-once list blocks replay, and hand-overs made offline queue up and sync later.
+  - 🔢 **Token number:** an on-screen keypad. The sequence is shared across channels, so the number alone finds the order, with no keyboard typing.
+  - 💵 **Walk-in:** tap items, pick a time, take cash. The order enters the same scheduler with an `AW-` token.
+  - 🧺 **Shelf:** ready orders, one tap to hand over.
+  - **Admin override** (admin login only) with one-tap reasons. Always logged as `ADMIN_OVERRIDE`.
+- **Collected-once:** a second collection is refused and logged as `REPLAY_BLOCKED`.
+- **Browser gate** ([`tools/kitchen-check.mjs`](tools/kitchen-check.mjs)), on MySQL:
+  - kitchen taps Done and On shelf, and the student's page turns READY **live in 152 ms** with no reload
+  - the counter verifies the QR offline and rejects a forged one
+  - a replayed hand-over is blocked
 
 ## Deliberately not built
 

@@ -32,7 +32,18 @@
       SLOT_PASSED: 'That time has passed. Pick another.', TOO_LATE_TO_CANCEL: 'Cooking has started, so it can\'t be cancelled.',
       BAD_LOGIN: 'Wrong username or password.', LOGIN_NEEDED: 'Please log in.', NETWORK: 'No connection. Try again.',
       EMPTY_CART: 'Pick some food first.', INVALID: 'Please check the details.', ERROR: 'Something went wrong.',
-      BUSY_RETRY: 'Busy right now. Try again.', FORBIDDEN: 'Not allowed.', NOT_FOUND: 'Not found.'
+      BUSY_RETRY: 'Busy right now. Try again.', FORBIDDEN: 'Not allowed.', NOT_FOUND: 'Not found.',
+      // staff screens
+      kitchen: 'Kitchen', counter: 'Counter', admin: 'Admin', staffLogin: 'Staff login', done: 'Done', next: 'Next',
+      onShelf: 'On shelf', stageWAITING: 'Waiting', stageCOOKING: 'Cooking', stagePACK: 'Pack now', stageON_SHELF: 'On shelf',
+      nothingToCook: 'Nothing to cook right now', late: 'Late', ordersT: 'Orders',
+      scan: 'Scan QR', typeToken: 'Token number', walkinEntry: 'Walk-in', shelfT: 'Shelf', handOver: 'Hand over',
+      cashPlace: 'Cash received · Place order', nameOptional: 'Name (optional)', find: 'Find',
+      override: 'Admin override', reasonPhone: 'Phone dead', reasonQr: 'QR damaged', reasonKnown: 'Known customer',
+      VERIFIED: 'Verified', NOT_READY: 'Not ready yet', ALREADY_COLLECTED: 'Already collected', WRONG_CANTEEN: 'Other canteen',
+      INVALID_QR: 'Not valid', checkedHere: 'checked on this device', handedOver: 'Handed over', startCamera: 'Start camera',
+      queuedOffline: 'Saved. Will sync when online.', unpaidTakeCash: 'Take cash',
+      stationcounter: '☕', stationgriddle: '🍳', stationfryer: '🍟', stationpot: '🍲'
     },
     ta: {
       app: 'FoodNova', langBtn: 'English',
@@ -60,7 +71,17 @@
       SLOT_PASSED: 'அந்த நேரம் கடந்துவிட்டது. வேறு நேரம் தேர்வு செய்யவும்.', TOO_LATE_TO_CANCEL: 'சமையல் தொடங்கிவிட்டது, ரத்து செய்ய முடியாது.',
       BAD_LOGIN: 'தவறான பயனர் பெயர் அல்லது கடவுச்சொல்.', LOGIN_NEEDED: 'உள்நுழையவும்.', NETWORK: 'இணைப்பு இல்லை. மீண்டும் முயற்சிக்கவும்.',
       EMPTY_CART: 'முதலில் உணவைத் தேர்வு செய்யவும்.', INVALID: 'விவரங்களைச் சரிபார்க்கவும்.', ERROR: 'ஏதோ தவறு நடந்தது.',
-      BUSY_RETRY: 'இப்போது பிஸியாக உள்ளது. மீண்டும் முயற்சிக்கவும்.', FORBIDDEN: 'அனுமதி இல்லை.', NOT_FOUND: 'கிடைக்கவில்லை.'
+      BUSY_RETRY: 'இப்போது பிஸியாக உள்ளது. மீண்டும் முயற்சிக்கவும்.', FORBIDDEN: 'அனுமதி இல்லை.', NOT_FOUND: 'கிடைக்கவில்லை.',
+      kitchen: 'சமையலறை', counter: 'கவுண்டர்', admin: 'நிர்வாகம்', staffLogin: 'பணியாளர் உள்நுழைவு', done: 'முடிந்தது', next: 'அடுத்து',
+      onShelf: 'அலமாரியில் வை', stageWAITING: 'காத்திருக்கிறது', stageCOOKING: 'சமைக்கிறது', stagePACK: 'இப்போது பேக் செய்', stageON_SHELF: 'அலமாரியில்',
+      nothingToCook: 'இப்போது சமைக்க எதுவும் இல்லை', late: 'தாமதம்', ordersT: 'ஆர்டர்கள்',
+      scan: 'QR ஸ்கேன்', typeToken: 'டோக்கன் எண்', walkinEntry: 'நேரடி ஆர்டர்', shelfT: 'அலமாரி', handOver: 'ஒப்படை',
+      cashPlace: 'பணம் பெறப்பட்டது · ஆர்டர் செய்', nameOptional: 'பெயர் (விருப்பம்)', find: 'தேடு',
+      override: 'நிர்வாக மேலெழுதல்', reasonPhone: 'போன் வேலை செய்யவில்லை', reasonQr: 'QR சேதம்', reasonKnown: 'தெரிந்த வாடிக்கையாளர்',
+      VERIFIED: 'சரிபார்க்கப்பட்டது', NOT_READY: 'இன்னும் தயாராகவில்லை', ALREADY_COLLECTED: 'ஏற்கனவே பெறப்பட்டது', WRONG_CANTEEN: 'வேறு உணவகம்',
+      INVALID_QR: 'செல்லாது', checkedHere: 'இந்த சாதனத்தில் சரிபார்க்கப்பட்டது', handedOver: 'ஒப்படைக்கப்பட்டது', startCamera: 'கேமராவைத் தொடங்கு',
+      queuedOffline: 'சேமிக்கப்பட்டது. இணைப்பு வந்ததும் அனுப்பப்படும்.', unpaidTakeCash: 'பணம் பெறவும்',
+      stationcounter: '☕', stationgriddle: '🍳', stationfryer: '🍟', stationpot: '🍲'
     }
   };
 
@@ -203,6 +224,36 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
   };
+
+  /**
+   * Staff screens: if not logged in with one of `roles`, render a login card into
+   * `mount` and call onReady() after login. Admins may pick a canteen via ?canteen=.
+   */
+  FN.requireStaff = (roles, mount, onReady) => {
+    if (FN.auth.token && roles.includes(FN.auth.role)) return onReady();
+    const user = FN.el('input', { class: 'input', id: 's-user', autocomplete: 'username', autocapitalize: 'none', required: true });
+    const pass = FN.el('input', { class: 'input', id: 's-pass', type: 'password', autocomplete: 'current-password', required: true });
+    const form = FN.el('form', { class: 'card stack', style: 'max-width:420px;margin:24px auto;color:#111' },
+      FN.el('h1', {}, FN.el('span', { class: 'icon', 'aria-hidden': 'true', text: '🔐' }), ' ', FN.el('span', { 'data-i18n': 'staffLogin', text: FN.t('staffLogin') })),
+      FN.el('div', { class: 'field' }, FN.el('label', { class: 'label', for: 's-user', 'data-i18n': 'username', text: FN.t('username') }), user),
+      FN.el('div', { class: 'field' }, FN.el('label', { class: 'label', for: 's-pass', 'data-i18n': 'password', text: FN.t('password') }), pass),
+      FN.el('button', { class: 'btn btn-primary btn-block', type: 'submit' },
+        FN.el('span', { class: 'icon', 'aria-hidden': 'true', text: '➡️' }), FN.el('span', { 'data-i18n': 'signIn', text: FN.t('signIn') })));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const r = await FN.post('/api/auth/login', { username: user.value, password: pass.value });
+        if (!roles.includes(r.role)) throw Object.assign(new Error(FN.t('FORBIDDEN')), { code: 'FORBIDDEN' });
+        FN.auth.save(r);
+        form.remove();
+        onReady();
+      } catch (err) { FN.toast(err.message, true); }
+    });
+    mount.replaceChildren(form);
+  };
+  /** Canteen a staff screen works on: the staff member's own, or ?canteen= for admins. */
+  FN.staffCanteen = () => FN.auth.canteenId || Number(new URLSearchParams(location.search).get('canteen')) || 1;
+  FN.logout = () => { FN.auth.clear(); location.reload(); };
 
   FN.registerSW = () => {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
