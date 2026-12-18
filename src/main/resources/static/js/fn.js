@@ -33,6 +33,8 @@
       BAD_LOGIN: 'Wrong username or password.', LOGIN_NEEDED: 'Please log in.', NETWORK: 'No connection. Try again.',
       EMPTY_CART: 'Pick some food first.', INVALID: 'Please check the details.', ERROR: 'Something went wrong.',
       BUSY_RETRY: 'Busy right now. Try again.', FORBIDDEN: 'Not allowed.', NOT_FOUND: 'Not found.',
+      speak: 'Speak', listening: 'Listening… say e.g. "two dosa one tea"', heard: 'Heard', notUnderstood: 'Didn\'t catch an item. Tap instead.',
+      sooner: 'min sooner', switchTo: 'Switch',
       // staff screens
       kitchen: 'Kitchen', counter: 'Counter', admin: 'Admin', staffLogin: 'Staff login', done: 'Done', next: 'Next',
       onShelf: 'On shelf', stageWAITING: 'Waiting', stageCOOKING: 'Cooking', stagePACK: 'Pack now', stageON_SHELF: 'On shelf',
@@ -72,6 +74,8 @@
       BAD_LOGIN: 'தவறான பயனர் பெயர் அல்லது கடவுச்சொல்.', LOGIN_NEEDED: 'உள்நுழையவும்.', NETWORK: 'இணைப்பு இல்லை. மீண்டும் முயற்சிக்கவும்.',
       EMPTY_CART: 'முதலில் உணவைத் தேர்வு செய்யவும்.', INVALID: 'விவரங்களைச் சரிபார்க்கவும்.', ERROR: 'ஏதோ தவறு நடந்தது.',
       BUSY_RETRY: 'இப்போது பிஸியாக உள்ளது. மீண்டும் முயற்சிக்கவும்.', FORBIDDEN: 'அனுமதி இல்லை.', NOT_FOUND: 'கிடைக்கவில்லை.',
+      speak: 'பேசு', listening: 'கேட்கிறது… எ.கா. "இரண்டு தோசை ஒரு டீ"', heard: 'கேட்டது', notUnderstood: 'உணவு புரியவில்லை. தொட்டு தேர்வு செய்யவும்.',
+      sooner: 'நிமி முன்னதாக', switchTo: 'மாற்று',
       kitchen: 'சமையலறை', counter: 'கவுண்டர்', admin: 'நிர்வாகம்', staffLogin: 'பணியாளர் உள்நுழைவு', done: 'முடிந்தது', next: 'அடுத்து',
       onShelf: 'அலமாரியில் வை', stageWAITING: 'காத்திருக்கிறது', stageCOOKING: 'சமைக்கிறது', stagePACK: 'இப்போது பேக் செய்', stageON_SHELF: 'அலமாரியில்',
       nothingToCook: 'இப்போது சமைக்க எதுவும் இல்லை', late: 'தாமதம்', ordersT: 'ஆர்டர்கள்',

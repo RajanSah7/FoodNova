@@ -48,6 +48,20 @@ public class CatalogController {
         return out;
     }
 
+    /** Phase 7: which canteen gets THIS cart ready soonest. items=dosa:2,tea:1 (item codes). */
+    @GetMapping("/recommend")
+    public List<SlotService.Recommendation> recommend(@RequestParam String items) {
+        Map<String, Integer> cart = new LinkedHashMap<>();
+        for (String part : items.split(",")) {
+            String[] kv = part.split(":");
+            if (kv[0].isBlank()) continue;
+            try { cart.merge(kv[0].trim(), kv.length > 1 ? Integer.parseInt(kv[1].trim()) : 1, Integer::sum); }
+            catch (NumberFormatException e) { throw ApiException.bad("INVALID", "items must look like dosa:2,tea:1"); }
+        }
+        if (cart.isEmpty()) throw ApiException.bad("EMPTY_CART", "No items");
+        return slots.recommend(cart);
+    }
+
     @GetMapping("/{id}/menu")
     @Transactional(readOnly = true)
     public List<MenuView> menu(@PathVariable Long id) {

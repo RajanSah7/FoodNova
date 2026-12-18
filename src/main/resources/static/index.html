@@ -35,6 +35,9 @@
     <div class="wrap">
       <div class="row-between">
         <h1 class="grow" id="canteen-name"></h1>
+        <button class="btn btn-sm" id="btn-voice" type="button" hidden>
+          <span class="icon" aria-hidden="true">🎤</span><span data-i18n="speak">Speak</span>
+        </button>
         <button class="btn btn-sm" id="btn-change" type="button">
           <span class="icon" aria-hidden="true">🏠</span><span data-i18n="changeCanteen">Change</span>
         </button>
@@ -49,6 +52,7 @@
           <span class="icon" aria-hidden="true">🗑️</span><span data-i18n="clear">Clear</span>
         </button>
       </div>
+      <div id="reco"></div>
       <div class="row" style="margin: 4px 0">
         <span class="icon" aria-hidden="true">🕒</span><strong data-i18n="pickupTime">Pickup time</strong>
       </div>
@@ -106,5 +110,6 @@
 
   <script src="/js/fn.js"></script>
   <script src="/js/order.js"></script>
+  <script src="/js/voice.js"></script>
 </body>
 </html>

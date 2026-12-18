@@ -212,6 +212,42 @@ Verified on `docker compose up` after a 2 × 60-order rush:
 - The forecast left out 224 cancelled orders.
 - Fairness: students 4.2% cancelled / 2.5% no-show, visitors 8.3% / 9.2%, walk-ins 1.4% / 0%. All three are ready about 9.6–9.8 min after slot start: one queue.
 
+### Phase 7 — Recommendation, voice, load test ✅
+**Which canteen, for *your* cart** (`GET /api/canteens/recommend?items=dosa:2,tea:1`).
+- For each canteen, the real scheduler dry-runs the cart against that canteen's current station load and finds the earliest pickup.
+- In-flight orders are counted because their batches are already in the station load. As people follow the advice, the recommended canteen fills up and the advice moves on, so it doesn't herd everyone to one canteen.
+- In the PWA, if another canteen would have your food ready 5+ min sooner, the order sheet shows a one-tap 🔁 Switch that keeps your cart.
+- Measured on the Docker stack:
+  - before a rush, A and B both offered **10 min**
+  - after 287 orders hit A, A's single griddle was booked solid: **A 236 min**, **B 10 min**
+
+**Voice ordering** (🎤, [`js/voice.js`](src/main/resources/static/js/voice.js)), Web Speech API in `ta-IN` or `en-IN`.
+- Only the names on today's menu and the quantities 1–6 are understood, in English or Tamil words or digits. Anything else is ignored.
+- A JSGF grammar hint is passed where the browser supports it.
+- Every match goes through the same cart checks as a tap. Touch always works, and the button is hidden where speech isn't supported.
+- Parser examples:
+  - "two dosa and one tea" → 2 dosa, 1 tea
+  - "இரண்டு தோசை ஒரு டீ" → 2 dosa, 1 tea
+  - "I want pizza" → nothing
+
+**Load test** ([`tools/k6/rush.js`](tools/k6/rush.js)): ~300 visitors arrive over 20 minutes, peaking mid-way.
+- Each one opens the link, taps food, accepts the preselected earliest pickup time with room, and confirms.
+- Run it with:
+  ```bash
+  docker run --rm -i --network project_default -e BASE=http://app:8080 -e TIME_SCALE=0.1 grafana/k6 run - < tools/k6/rush.js
+  ```
+  (`TIME_SCALE=0.1` compresses the 20 minutes into 2.)
+- Result on a fresh stack: **287 placed, 0 errors, place p95 = 18 ms**.
+- The spike was flattened into 11 consecutive 15-minute pickup slots, each capped at its online share (28). **The walk-in reserve (12 per slot) stayed untouched in every slot**: cash customers still get served at peak.
+- The promised wait grows honestly: median 84 min, max 237 min. The single griddle is the bottleneck. The system tells people that up front instead of letting them stand in a queue.
+
+### Browser and load checks (no npm needed)
+```bash
+node tools/browser-check.mjs http://localhost:8080 screenshots   # guest orders end to end at 360px
+node tools/kitchen-check.mjs http://localhost:8080 screenshots   # kitchen → student screen live; offline QR verify
+node tools/admin-shot.mjs    http://localhost:8080 screenshots   # admin tabs
+```
+
 ## Deliberately not built
 
 | Not built | Why |

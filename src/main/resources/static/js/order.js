@@ -131,6 +131,34 @@
     const usable = state.slots.filter(s => s.open && s.onlineLeft > 0);
     if (!usable.some(s => s.id === state.slotId)) state.slotId = usable.length ? usable[0].id : null;
     renderChips();
+    loadReco();
+  }
+
+  /** Another canteen would have THIS cart ready 5+ min sooner? Offer a one-tap switch. */
+  async function loadReco() {
+    const box = $('#reco');
+    box.replaceChildren();
+    if (state.canteens.length < 2 || !state.cart.size) return;
+    const codes = Array.from(state.cart.entries()).map(([id, q]) => (state.menu.find(m => m.id === id) || {}).code + ':' + q).join(',');
+    let recos;
+    try { recos = await FN.get('/api/canteens/recommend?items=' + encodeURIComponent(codes)); } catch (e) { return; }
+    const mine = recos.find(r => r.canteenId === state.canteen.id);
+    const best = recos.find(r => r.waitMin !== null);
+    if (!best || !mine || best.canteenId === mine.canteenId || mine.waitMin === null || mine.waitMin - best.waitMin < 5) return;
+    box.append(el('div', { class: 'banner banner-ok row-between', style: 'margin-bottom:8px' },
+      el('span', { text: '🏪 ' + pick(best, 'name') + ' · ✅ ' + hhmm(best.readyAt) + ' (' + (mine.waitMin - best.waitMin) + ' ' + t('sooner') + ')' }),
+      el('button', { class: 'btn btn-sm', type: 'button', onclick: () => switchCanteen(best.canteenId) },
+        el('span', { class: 'icon', 'aria-hidden': 'true', text: '🔁' }), t('switchTo'))));
+  }
+
+  /** Move the cart to another canteen by item code. */
+  async function switchCanteen(id) {
+    const byCode = new Map(Array.from(state.cart.entries()).map(([mid, q]) => [(state.menu.find(m => m.id === mid) || {}).code, q]));
+    const c = state.canteens.find(x => x.id === id);
+    state.cart.clear();
+    await openCanteen(c);
+    state.menu.forEach(m => { if (byCode.has(m.code)) state.cart.set(m.id, byCode.get(m.code)); });
+    renderMenu(); renderSheet();
   }
 
   function renderChips() {
@@ -229,6 +257,12 @@
         FN.statusPill(o.status))));
     } catch (e) { FN.toast(e.message, true); }
   }
+
+  // Used by voice.js: add N of an item, through the same checks as a tap.
+  window.FN_order = {
+    menu: () => state.menu,
+    addTimes: (m, n) => { for (let i = 0; i < n; i++) add(m); }
+  };
 
   // ---------- wiring ----------
   document.addEventListener('DOMContentLoaded', () => {

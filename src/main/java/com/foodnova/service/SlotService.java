@@ -57,6 +57,47 @@ public class SlotService implements ApplicationRunner {
         this.openNow = openNow;
     }
 
+    public record Recommendation(Long canteenId, String code, String name, String nameTa, String location,
+                                 Long slotId, LocalTime slotStart, LocalDateTime readyAt, Integer waitMin,
+                                 List<String> missing) {}
+
+    /**
+     * Phase 7: for THIS cart (item codes, so it works across canteens), the earliest
+     * pickup each canteen can offer right now. Each canteen's station load already
+     * holds every in-flight order's batches, so as people follow the advice the
+     * recommended canteen fills up and the advice moves on: no herding.
+     */
+    @Transactional(readOnly = true)
+    public List<Recommendation> recommend(Map<String, Integer> cartByCode) {
+        LocalDateTime now = com.foodnova.scheduler.ReadyTimePolicy.ceilMinute(LocalDateTime.now(clock));
+        List<Recommendation> out = new ArrayList<>();
+        for (Canteen c : canteens.findAll()) {
+            List<CartLine> lines = new ArrayList<>();
+            List<String> missing = new ArrayList<>();
+            Map<String, MenuItem> byCode = new HashMap<>();
+            menu.findByCanteenIdOrderById(c.getId()).forEach(m -> byCode.put(m.getCode(), m));
+            cartByCode.forEach((code, q) -> {
+                MenuItem m = byCode.get(code);
+                if (m == null || !m.isAvailable() || m.getStockLeft() < q) missing.add(code);
+                else lines.add(new CartLine(m.getId(), m.getStation().getId(), m.getPrepTimeMin(), m.getBatchSize(), q));
+            });
+            Slot best = null; LocalDateTime bestReady = null;
+            if (missing.isEmpty() && !lines.isEmpty()) {
+                Map<Long, StationLoad> loads = kitchen.load(c.getId(), now.toLocalDate());
+                for (Slot s : slots.findByCanteenIdAndSlotDateOrderByStartTime(c.getId(), now.toLocalDate())) {
+                    if (!s.endAt().isAfter(now) || !s.hasOnlineRoom()) continue;
+                    LocalDateTime r = scheduler.schedule(lines, loads, s.startAt(), now, c.getBufferMin()).readyAt();
+                    if (bestReady == null || r.isBefore(bestReady)) { best = s; bestReady = r; }
+                }
+            }
+            out.add(new Recommendation(c.getId(), c.getCode(), c.getName(), c.getNameTa(), c.getLocation(),
+                    best == null ? null : best.getId(), best == null ? null : best.getStartTime(), bestReady,
+                    bestReady == null ? null : (int) java.time.Duration.between(now, bestReady).toMinutes(), missing));
+        }
+        out.sort(Comparator.comparing((Recommendation r) -> r.waitMin() == null ? Integer.MAX_VALUE : r.waitMin()));
+        return out;
+    }
+
     public record SlotView(Long id, LocalDate date, LocalTime start, LocalTime end,
                            String busy, int busyPct, boolean open, int onlineLeft, int walkinLeft,
                            LocalDateTime estimatedReadyAt) {}
