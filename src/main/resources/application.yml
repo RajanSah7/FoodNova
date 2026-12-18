@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: foodnova
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&connectionTimeZone=Asia/Kolkata&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USER:foodnova}
+    password: ${DB_PASSWORD:foodnova}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: Asia/Kolkata
+        jdbc.batch_size: 50
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Kolkata
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+foodnova:
+  zone: Asia/Kolkata
+  seed-file: ${FOODNOVA_SEED_FILE:classpath:seed/foodnova-seed.json}
+  keys-dir: ${FOODNOVA_KEYS_DIR:keys}
+  jwt:
+    secret: ${FOODNOVA_JWT_SECRET:foodnova-local-dev-secret-change-me-0123456789}
+    ttl-hours: 12
+  demo:
+    # Adds bookable slots from "now" for 3 hours so the demo works outside 12:00-14:00.
+    open-now: ${FOODNOVA_DEMO_OPEN_NOW:true}
+
+logging:
+  level:
+    com.foodnova: INFO

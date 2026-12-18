@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: foodnova
+      MYSQL_USER: foodnova
+      MYSQL_PASSWORD: foodnova
+      MYSQL_ROOT_PASSWORD: foodnova-root
+      TZ: Asia/Kolkata
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--default-time-zone=+05:30"]
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ufoodnova", "-pfoodnova"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/foodnova?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&connectionTimeZone=Asia/Kolkata&forceConnectionTimeZoneToSession=true
+      DB_USER: foodnova
+      DB_PASSWORD: foodnova
+      TZ: Asia/Kolkata
+      FOODNOVA_KEYS_DIR: /app/keys
+      FOODNOVA_DEMO_OPEN_NOW: "true"
+      FOODNOVA_JWT_SECRET: foodnova-compose-demo-secret-change-me-0123456789
+    ports:
+      - "8080:8080"
+    volumes:
+      - appkeys:/app/keys
+
+volumes:
+  dbdata:
+  appkeys:

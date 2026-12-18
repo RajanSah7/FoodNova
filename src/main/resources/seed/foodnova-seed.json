@@ -1,0 +1,79 @@
+{
+  "_note": "ALL kitchen figures below are ASSUMED pending measurement. Replace them here; no logic change needed. Loaded once into an empty database.",
+
+  "serviceWindows": [
+    { "start": "12:00", "end": "14:00" }
+  ],
+
+  "canteens": [
+    {
+      "code": "A", "name": "Main Canteen", "nameTa": "முதன்மை உணவகம்",
+      "location": "Near Admin Block",
+      "bufferMin": 2, "shelfCount": 5, "slotMinutes": 15,
+      "slotCapacity": 40, "walkinSharePct": 30,
+      "stations": [
+        { "code": "counter", "name": "Counter", "nameTa": "கவுண்டர்", "units": 2 },
+        { "code": "griddle", "name": "Griddle", "nameTa": "தோசைக்கல்", "units": 1 },
+        { "code": "fryer",   "name": "Fryer",   "nameTa": "பொரிப்பான்", "units": 1 },
+        { "code": "pot",     "name": "Pot",     "nameTa": "பாத்திரம்",  "units": 2 }
+      ],
+      "items": ["dosa", "masala_dosa", "chapati", "parotta", "idli", "meals", "veg_biryani",
+                "chicken_biryani", "curd_rice", "samosa", "vada", "bajji", "tea", "coffee", "lime_juice"]
+    },
+    {
+      "code": "B", "name": "Hostel Canteen", "nameTa": "விடுதி உணவகம்",
+      "location": "Behind Boys Hostel",
+      "bufferMin": 2, "shelfCount": 4, "slotMinutes": 15,
+      "slotCapacity": 30, "walkinSharePct": 30,
+      "stations": [
+        { "code": "counter", "name": "Counter", "nameTa": "கவுண்டர்", "units": 1 },
+        { "code": "griddle", "name": "Griddle", "nameTa": "தோசைக்கல்", "units": 1 },
+        { "code": "fryer",   "name": "Fryer",   "nameTa": "பொரிப்பான்", "units": 1 },
+        { "code": "pot",     "name": "Pot",     "nameTa": "பாத்திரம்",  "units": 1 }
+      ],
+      "items": ["dosa", "chapati", "parotta", "idli", "meals", "veg_biryani", "curd_rice",
+                "samosa", "vada", "bajji", "tea", "coffee"]
+    }
+  ],
+
+  "items": [
+    { "code": "dosa",            "name": "Dosa",            "nameTa": "தோசை",            "icon": "🥞", "station": "griddle", "prepMin": 8,  "batchSize": 6,  "price": 40,  "veg": true,  "stock": 120, "popularity": 10 },
+    { "code": "masala_dosa",     "name": "Masala Dosa",     "nameTa": "மசாலா தோசை",      "icon": "🌯", "station": "griddle", "prepMin": 10, "batchSize": 4,  "price": 55,  "veg": true,  "stock": 60,  "popularity": 6 },
+    { "code": "chapati",         "name": "Chapati",         "nameTa": "சப்பாத்தி",        "icon": "🥙", "station": "griddle", "prepMin": 6,  "batchSize": 8,  "price": 30,  "veg": true,  "stock": 100, "popularity": 5 },
+    { "code": "parotta",         "name": "Parotta",         "nameTa": "பரோட்டா",          "icon": "🥐", "station": "griddle", "prepMin": 7,  "batchSize": 6,  "price": 35,  "veg": true,  "stock": 90,  "popularity": 7 },
+    { "code": "idli",            "name": "Idli (2)",        "nameTa": "இட்லி (2)",        "icon": "🍙", "station": "pot",     "prepMin": 12, "batchSize": 24, "price": 30,  "veg": true,  "stock": 100, "popularity": 6 },
+    { "code": "meals",           "name": "Meals",           "nameTa": "சாப்பாடு",         "icon": "🍛", "station": "pot",     "prepMin": 4,  "batchSize": 15, "price": 70,  "veg": true,  "stock": 150, "popularity": 12 },
+    { "code": "veg_biryani",     "name": "Veg Biryani",     "nameTa": "வெஜ் பிரியாணி",    "icon": "🍚", "station": "pot",     "prepMin": 4,  "batchSize": 15, "price": 80,  "veg": true,  "stock": 80,  "popularity": 8 },
+    { "code": "chicken_biryani", "name": "Chicken Biryani", "nameTa": "சிக்கன் பிரியாணி", "icon": "🍗", "station": "pot",     "prepMin": 4,  "batchSize": 15, "price": 120, "veg": false, "stock": 60,  "popularity": 9 },
+    { "code": "curd_rice",       "name": "Curd Rice",       "nameTa": "தயிர் சாதம்",      "icon": "🥣", "station": "pot",     "prepMin": 2,  "batchSize": 20, "price": 40,  "veg": true,  "stock": 80,  "popularity": 4 },
+    { "code": "samosa",          "name": "Samosa",          "nameTa": "சமோசா",            "icon": "🥟", "station": "fryer",   "prepMin": 6,  "batchSize": 12, "price": 15,  "veg": true,  "stock": 70,  "popularity": 8 },
+    { "code": "vada",            "name": "Vada",            "nameTa": "வடை",              "icon": "🍩", "station": "fryer",   "prepMin": 5,  "batchSize": 10, "price": 12,  "veg": true,  "stock": 90,  "popularity": 6 },
+    { "code": "bajji",           "name": "Bajji",           "nameTa": "பஜ்ஜி",            "icon": "🌶️", "station": "fryer",   "prepMin": 5,  "batchSize": 10, "price": 20,  "veg": true,  "stock": 60,  "popularity": 4 },
+    { "code": "tea",             "name": "Tea",             "nameTa": "டீ",               "icon": "🍵", "station": "counter", "prepMin": 2,  "batchSize": 10, "price": 12,  "veg": true,  "stock": 300, "popularity": 11 },
+    { "code": "coffee",          "name": "Coffee",          "nameTa": "காபி",             "icon": "☕", "station": "counter", "prepMin": 2,  "batchSize": 10, "price": 15,  "veg": true,  "stock": 250, "popularity": 9 },
+    { "code": "lime_juice",      "name": "Lime Juice",      "nameTa": "எலுமிச்சை ஜூஸ்",   "icon": "🍋", "station": "counter", "prepMin": 3,  "batchSize": 6,  "price": 25,  "veg": true,  "stock": 80,  "popularity": 4 }
+  ],
+
+  "users": [
+    { "username": "student",  "password": "student123", "role": "STUDENT", "displayName": "Priya S",      "registerNo": "21CS047", "phone": "9876500001" },
+    { "username": "student2", "password": "student123", "role": "STUDENT", "displayName": "Arun K",       "registerNo": "22EC112", "phone": "9876500002" },
+    { "username": "counter",  "password": "counter123", "role": "COUNTER", "displayName": "Counter A",    "canteen": "A" },
+    { "username": "counterb", "password": "counter123", "role": "COUNTER", "displayName": "Counter B",    "canteen": "B" },
+    { "username": "kitchen",  "password": "kitchen123", "role": "KITCHEN", "displayName": "Kitchen A",    "canteen": "A" },
+    { "username": "kitchenb", "password": "kitchen123", "role": "KITCHEN", "displayName": "Kitchen B",    "canteen": "B" },
+    { "username": "admin",    "password": "admin123",   "role": "ADMIN",   "displayName": "Admin" }
+  ],
+
+  "history": {
+    "_note": "Synthetic past orders so forecast, peak-load and fairness reports have data. Rates are per channel.",
+    "days": 28,
+    "weekdayOrdersPerCanteen": { "A": 260, "B": 150 },
+    "weekendFactor": 0.35,
+    "channelMix":        { "STUDENT": 0.60, "GUEST": 0.15, "WALKIN": 0.25 },
+    "cancelRate":        { "STUDENT": 0.04, "GUEST": 0.09, "WALKIN": 0.01 },
+    "noShowRate":        { "STUDENT": 0.03, "GUEST": 0.07, "WALKIN": 0.00 },
+    "lateReadyRate": 0.05,
+    "slotWeights": [0.07, 0.11, 0.20, 0.22, 0.17, 0.11, 0.08, 0.04],
+    "seed": 20261218
+  }
+}
