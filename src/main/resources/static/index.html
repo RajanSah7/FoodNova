@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>FoodNova</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/foodnova.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="icon" aria-hidden="true">🍛</span><span class="brand-text" data-i18n="app">FoodNova</span></span>
+    <button class="btn btn-sm" id="btn-orders" type="button" hidden>
+      <span class="icon" aria-hidden="true">📋</span><span data-i18n="ordersShort">Orders</span>
+    </button>
+    <button class="btn btn-sm" type="button" data-lang-toggle>
+      <span class="icon" aria-hidden="true">🌐</span><span data-i18n="langBtn">தமிழ்</span>
+    </button>
+    <button class="btn btn-sm" id="btn-login" type="button" data-i18n-label="login">
+      <span class="icon" aria-hidden="true">👤</span><span id="who"></span>
+    </button>
+  </header>
+
+  <!-- 1. Canteen -->
+  <main id="v-canteen" class="wrap stack" hidden>
+    <h1 data-i18n="whereEat">Where are you eating?</h1>
+    <div id="canteen-list" class="stack"></div>
+  </main>
+
+  <!-- 2. Menu + pick time + confirm -->
+  <main id="v-menu" hidden>
+    <div class="wrap">
+      <div class="row-between">
+        <h1 class="grow" id="canteen-name"></h1>
+        <button class="btn btn-sm" id="btn-change" type="button">
+          <span class="icon" aria-hidden="true">🏠</span><span data-i18n="changeCanteen">Change</span>
+        </button>
+      </div>
+      <div id="menu-grid" class="grid"></div>
+    </div>
+
+    <section class="sheet" id="sheet" hidden aria-live="polite">
+      <div class="row-between">
+        <strong id="cart-summary"></strong>
+        <button class="btn btn-sm btn-ghost" id="btn-clear" type="button">
+          <span class="icon" aria-hidden="true">🗑️</span><span data-i18n="clear">Clear</span>
+        </button>
+      </div>
+      <div class="row" style="margin: 4px 0">
+        <span class="icon" aria-hidden="true">🕒</span><strong data-i18n="pickupTime">Pickup time</strong>
+      </div>
+      <div class="chips" id="slot-chips" role="group"></div>
+
+      <div id="guest-fields" class="grid-2" hidden>
+        <div class="field">
+          <label class="label" for="g-name"><span class="icon" aria-hidden="true">🙂</span> <span data-i18n="yourName">Your name</span></label>
+          <input class="input" id="g-name" autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label class="label" for="g-phone"><span class="icon" aria-hidden="true">📞</span> <span data-i18n="phone">Phone number</span></label>
+          <input class="input" id="g-phone" inputmode="tel" autocomplete="tel" maxlength="15">
+        </div>
+      </div>
+
+      <div class="seg" role="group">
+        <button type="button" class="grow" id="pay-online" aria-pressed="true"><span aria-hidden="true">💳 </span><span data-i18n="payNow">Pay now (test)</span></button>
+        <button type="button" class="grow" id="pay-cash" aria-pressed="false"><span aria-hidden="true">💵 </span><span data-i18n="payCounter">Pay at counter</span></button>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" id="btn-confirm" type="button">
+        <span class="icon" aria-hidden="true">✅</span><span data-i18n="confirm">Confirm order</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Student login (optional — guests never see a wall) -->
+  <main id="v-login" class="wrap stack" hidden>
+    <h1><span class="icon" aria-hidden="true">👤</span> <span data-i18n="login">Student login</span></h1>
+    <form id="login-form" class="card stack">
+      <div class="field">
+        <label class="label" for="l-user" data-i18n="username">Username</label>
+        <input class="input" id="l-user" autocomplete="username" autocapitalize="none" required>
+      </div>
+      <div class="field">
+        <label class="label" for="l-pass" data-i18n="password">Password</label>
+        <input class="input" id="l-pass" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">
+        <span class="icon" aria-hidden="true">➡️</span><span data-i18n="signIn">Log in</span>
+      </button>
+    </form>
+    <button class="btn" type="button" data-back><span class="icon" aria-hidden="true">⬅️</span><span data-i18n="back">Back</span></button>
+  </main>
+
+  <!-- My orders -->
+  <main id="v-orders" class="wrap stack" hidden>
+    <div class="row-between">
+      <h1><span class="icon" aria-hidden="true">📋</span> <span data-i18n="myOrders">My orders</span></h1>
+      <button class="btn btn-sm" type="button" data-back><span class="icon" aria-hidden="true">⬅️</span><span data-i18n="back">Back</span></button>
+    </div>
+    <div id="orders-list" class="stack"></div>
+  </main>
+
+  <script src="/js/fn.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>
