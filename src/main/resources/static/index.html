@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="topbar">
-    <span class="brand"><span class="icon" aria-hidden="true">🍛</span><span class="brand-text" data-i18n="app">FoodNova</span></span>
+    <button class="brand" id="btn-home" type="button" data-i18n-label="home"><span class="icon" aria-hidden="true">🍛</span><span class="brand-text" data-i18n="app">FoodNova</span></button>
     <button class="btn btn-sm" id="btn-orders" type="button" hidden>
       <span class="icon" aria-hidden="true">📋</span><span data-i18n="ordersShort">Orders</span>
     </button>
@@ -23,6 +23,42 @@
       <span class="icon" aria-hidden="true">👤</span><span id="who"></span>
     </button>
   </header>
+
+  <!-- 0. Who are you? One entry page for everyone -->
+  <main id="v-home" class="wrap stack" hidden>
+    <h1><span class="icon" aria-hidden="true">👋</span> <span data-i18n="whoAreYou">Who are you?</span></h1>
+    <button class="card canteen-card" type="button" id="home-guest">
+      <span class="icon" aria-hidden="true">🙋</span>
+      <span class="grow"><strong data-i18n="guestRole">Guest / visitor</strong>
+        <span class="muted" data-i18n="guestWhat">Order now, no login</span></span>
+      <span class="icon" aria-hidden="true">➡️</span>
+    </button>
+    <button class="card canteen-card" type="button" id="home-student">
+      <span class="icon" aria-hidden="true">🎓</span>
+      <span class="grow"><strong data-i18n="studentRole">Student</strong>
+        <span class="muted" data-i18n="studentWhat">Log in or create an account</span></span>
+      <span class="icon" aria-hidden="true">➡️</span>
+    </button>
+    <h2 class="home-sub"><span class="icon" aria-hidden="true">🧑‍🍳</span> <span data-i18n="staffArea">Staff</span></h2>
+    <a class="card canteen-card" href="/kitchen.html">
+      <span class="icon" aria-hidden="true">👩‍🍳</span>
+      <span class="grow"><strong data-i18n="kitchen">Kitchen</strong>
+        <span class="muted" data-i18n="kitchenWhat">Stations, batches, orders to cook</span></span>
+      <span class="icon" aria-hidden="true">➡️</span>
+    </a>
+    <a class="card canteen-card" href="/counter.html">
+      <span class="icon" aria-hidden="true">🧑‍💼</span>
+      <span class="grow"><strong data-i18n="counter">Counter</strong>
+        <span class="muted" data-i18n="counterWhat">Scan QR, hand over, cash walk-in orders</span></span>
+      <span class="icon" aria-hidden="true">➡️</span>
+    </a>
+    <a class="card canteen-card" href="/admin.html">
+      <span class="icon" aria-hidden="true">📊</span>
+      <span class="grow"><strong data-i18n="admin">Admin</strong>
+        <span class="muted" data-i18n="adminWhat">Running out, tomorrow, sales, how busy, fairness</span></span>
+      <span class="icon" aria-hidden="true">➡️</span>
+    </a>
+  </main>
 
   <!-- 1. Canteen -->
   <main id="v-canteen" class="wrap stack" hidden>
@@ -135,6 +171,7 @@
     </div>
     <div id="orders-list" class="stack"></div>
   </main>
+
 
   <script src="/js/fn.js"></script>
   <script src="/js/order.js"></script>

@@ -1,9 +1,9 @@
 /* FoodNova service worker: keeps the app shell (HTML, the one stylesheet, scripts)
    available offline so kitchen and counter screens still render with no network.
    API calls always go to the network. */
-const SHELL = 'foodnova-shell-v1';
+const SHELL = 'foodnova-shell-v3';
 const ASSETS = [
-  '/', '/index.html', '/track.html', '/kitchen.html', '/counter.html', '/admin.html',
+  '/', '/index.html', '/track.html', '/kitchen.html', '/counter.html', '/admin.html', '/staff.html',
   '/css/foodnova.css', '/js/fn.js', '/js/order.js', '/js/track.js',
   '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png'
 ];

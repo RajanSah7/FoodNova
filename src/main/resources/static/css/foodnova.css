@@ -336,3 +336,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Entry page: one card per kind of user */
+#v-home .canteen-card { text-decoration: none; color: inherit; text-align: left; width: 100%; }
+#v-home .canteen-card strong { font-size: 1.25rem; display: block; }
+.home-sub { margin-top: var(--s-4); font-size: 1.1rem; }
+.topbar button.brand { background: none; border: 0; color: inherit; font-family: inherit; cursor: pointer; min-height: var(--tap); padding: 0; }

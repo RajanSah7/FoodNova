@@ -25,6 +25,15 @@ On first boot, Flyway creates the schema and the seed loader fills it from
 
 To wipe everything and reseed: `docker compose down -v && docker compose up --build`.
 
+### One entry page for everyone
+
+Open http://localhost:8080/. The first screen asks **"Who are you?"** and offers five cards:
+- 🙋 **Guest**: order straight away, no login.
+- 🎓 **Student**: log in or create an account.
+- 👩‍🍳 **Kitchen**, 🧑‍💼 **Counter**, 📊 **Admin**: open the staff screens, which ask for their own login.
+
+Tap the 🍛 logo on any screen to return here. A link with a canteen (`/?c=A`) skips this page and opens that canteen's menu directly, as does a returning signed-in student or guest.
+
 ### Demo logins
 
 | Role    | Username   | Password     | Notes                     |

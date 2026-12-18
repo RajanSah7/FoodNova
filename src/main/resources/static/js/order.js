@@ -9,7 +9,7 @@
     slots: [], slotId: null, pay: 'ONLINE_TEST', busy: false, slotTimer: null
   };
 
-  const views = ['v-canteen', 'v-menu', 'v-login', 'v-signup', 'v-orders'];
+  const views = ['v-home', 'v-canteen', 'v-menu', 'v-login', 'v-signup', 'v-orders'];
   let lastMain = 'v-canteen';
   function show(id) {
     views.forEach(v => { $('#' + v).hidden = v !== id; });
@@ -304,7 +304,11 @@
       if (state.canteens.length) renderCanteens();
       if (state.canteen) { $('#canteen-name').textContent = '🏪 ' + pick(state.canteen, 'name'); renderMenu(); renderSheet(); }
     });
-    loadCanteens().catch(e => FN.toast(e.message, true));
+    $('#btn-home').addEventListener('click', () => show('v-home'));
+    $('#home-guest').addEventListener('click', () => { renderCanteens(); show('v-canteen'); });
+    $('#home-student').addEventListener('click', () => (isStudent() ? (renderCanteens(), show('v-canteen')) : show('v-login')));
+    const direct = new URLSearchParams(location.search).has('c') || isStudent() || isGuest();
+    loadCanteens().then(() => { if (!direct) show('v-home'); }).catch(e => FN.toast(e.message, true));
     FN.registerSW();
   });
 })();
